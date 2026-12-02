@@ -37,6 +37,8 @@ Questo documento descrive lo stack tecnologico, l'organizzazione del codice, lo 
 ```text
 arion/
 ├── AGENTS.md
+├── api/
+│   └── keepalive.ts                # Endpoint serverless Vercel Cron per keep-alive Supabase Free
 ├── docs/
 │   ├── SPECIFICHE.md
 │   ├── STRUTTURA-APP.md

@@ -75,6 +75,22 @@ Recupera da Supabase (**Project Settings → API**) l'URL del progetto e la chia
 3. Il routing SPA client-side è già configurato in `vercel.json` (Vercel) e `public/_redirects` (Cloudflare Pages / Netlify).
 4. Verifica che l'istanza sia servita in **HTTPS** (automatico su Vercel, Cloudflare Pages e Netlify): è obbligatorio per installare la PWA, attivare il Service Worker e usare lo Screen Wake Lock.
 
+##### Keep-alive automatico su Vercel (Supabase Free)
+
+Per evitare la pausa automatica dei progetti Supabase Free dopo 7 giorni di inattività, `vercel.json` include un Cron Job eseguito due volte a settimana (lunedì e giovedì alle `08:00` UTC) verso `/api/keepalive`, che effettua una query `SELECT` di sola lettura su `instance_settings`.
+
+Per attivarlo in Vercel (**Project Settings → Environment Variables**, solo lato server, **senza** prefisso `VITE_`):
+
+- `SUPABASE_SECRET_KEY` — chiave **Secret** (`sb_secret_...`) del progetto Supabase (**Project Settings → API Keys**). Non usare la chiave Publishable (`sb_publishable_...`). _(La vecchia `SUPABASE_SERVICE_ROLE_KEY` resta comunque supportata come fallback.)_
+- `CRON_SECRET` — stringa segreta casuale usata da Vercel per autenticare le chiamate cron (`Authorization: Bearer <CRON_SECRET>`).
+- _(Opzionale)_ `SUPABASE_URL` — se `VITE_SUPABASE_URL` è già configurata su Vercel per Production/Preview, viene usata automaticamente in fallback.
+
+Verifica manuale dopo il deploy:
+
+```bash
+curl -H "Authorization: Bearer <CRON_SECRET>" https://<tuo-dominio>/api/keepalive
+```
+
 #### Deploy su hosting statico generico / self-hosted
 
 ```bash
