@@ -36,7 +36,12 @@ Questo documento descrive lo stack tecnologico, l'organizzazione del codice, lo 
 
 ```text
 arion/
+├── .github/
+│   ├── dependabot.yml              # Aggiornamenti automatici dipendenze npm e GitHub Actions
+│   └── workflows/
+│       └── ci.yml                  # Pipeline CI: lint, typecheck, format, unit test e build
 ├── AGENTS.md
+├── SECURITY.md                     # Policy di sicurezza e segnalazione privata vulnerabilità
 ├── api/
 │   └── keepalive.ts                # Endpoint serverless Vercel Cron per keep-alive Supabase Free
 ├── docs/
