@@ -66,28 +66,15 @@ vi.mock('@/services/liveService', () => ({
   })),
 }));
 
-vi.mock('@/services/calendarService', () => ({
-  listCalendarEvents: vi.fn(async () => [
-    {
-      id: 'evt-home-1',
-      title: 'Prova settimanale di repertorio',
-      category: 'rehearsal',
-      eventDate: '2026-12-03',
-      startTime: '20:45',
-      endTime: '22:15',
-      location: 'Sala prove',
-      setlistId: null,
-      setlistTitle: null,
-      notes: null,
-      createdAt: '',
-      updatedAt: '',
-    },
-  ]),
-  getNextUpcomingEvent: vi.fn(async () => ({
+vi.mock('@/services/calendarService', () => {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const upcomingIsoDate = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, '0')}-${String(tomorrow.getDate()).padStart(2, '0')}`;
+  const upcomingEvent = {
     id: 'evt-home-1',
     title: 'Prova settimanale di repertorio',
     category: 'rehearsal',
-    eventDate: '2026-12-03',
+    eventDate: upcomingIsoDate,
     startTime: '20:45',
     endTime: '22:15',
     location: 'Sala prove',
@@ -96,8 +83,13 @@ vi.mock('@/services/calendarService', () => ({
     notes: null,
     createdAt: '',
     updatedAt: '',
-  })),
-}));
+  };
+
+  return {
+    listCalendarEvents: vi.fn(async () => [upcomingEvent]),
+    getNextUpcomingEvent: vi.fn(async () => upcomingEvent),
+  };
+});
 
 function createMockAuth(
   role: Role,
