@@ -21,14 +21,14 @@
     "db:push:remote": "supabase db push --remote"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.119.2",
+    "@supabase/supabase-js": "^2.120.1",
     "jszip": "^3.10.2",
-    "lucide-react": "^1.80.0",
-    "mammoth": "^1.13.0",
+    "lucide-react": "^1.93.0",
+    "mammoth": "^1.13.1",
     "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.7",
+    "react-router-dom": "^7.18.8",
     "tesseract.js": "^7.0.0"
   },
   "devDependencies": {
